@@ -419,7 +419,7 @@
                 </div>
                 <div class="form-group">
                     <label for="gemeldetWem">Wem gemeldet?</label>
-                    <input type="text" id="gemeldetWem" placeholder="z.B. Bauhof, Polizei">
+                    <input type="text" id="gemeldetWem" placeholder="z.B. Ortschaftsrat, Stadt Blankenburg">
                 </div>
             </div>
         </div>
@@ -438,7 +438,7 @@
 <div id="infoModal" class="modal-overlay">
     <div class="modal-content">
         <h3 id="modalTitle" style="color: var(--hb-red);">Wird gesendet...</h3>
-        <p id="modalText">Ihre Meldung wird gerade an Heimburg übermittelt.</p>
+        <p id="modalText">Ihre Meldung wird gerade an das Ortsbüro Heimburg übermittelt.</p>
         <button id="modalClose" class="btn-go" style="display:none;">Schließen</button>
     </div>
 </div>
@@ -559,7 +559,7 @@
             toggleGemeldet();
         } catch (err) {
             modalTitle.textContent = "Übertragung fehlgeschlagen";
-            modalText.textContent = "Beim Senden an Make ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.";
+            modalText.textContent = "Beim Senden an das Ortsbüro ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.";
             modalClose.style.display = "block";
         } finally {
             btnSubmit.disabled = false;
