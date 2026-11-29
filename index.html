@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangelmelder Heimburg</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E31D2A">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        :root {
+            --hb-red: #E31D2A;
+            --hb-yellow: #FFD700;
+            --hb-bg: #FDFDFD;
+            --text: #2D3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            background-image: linear-gradient(rgba(240, 242, 245, 0.75), rgba(240, 242, 245, 0.75)), url("background.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            width: 100%; max-width: 550px;
+            background: transparent; min-height: 100vh;
+            box-shadow: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--hb-red) 0%, #b3121b 100%);
+            color: white; padding: 30px 20px; text-align: center;
+            border-bottom: 6px solid var(--hb-yellow);
+            border-radius: 0 0 25px 25px;
+        }
+
+        header img { width: 80px; background: white; padding: 8px; border-radius: 50%; margin-bottom: 10px; }
+
+        form { padding: 20px; }
+
+        .section-title {
+            color: var(--hb-red); font-weight: bold; font-size: 1.1rem;
+            border-bottom: 2px solid #F0F0F0; margin: 25px 0 15px 0; padding-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        label {
+            display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        input, textarea, select {
+            width: 100%; padding: 12px; border: 2px solid #EEE;
+            border-radius: 10px; font-size: 1rem; box-sizing: border-box;
+            background-color: #FFFDE7;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--hb-red); outline: none; background: #FFF9C4;
+        }
+
+        .row { display: flex; gap: 10px; }
+        .row > div { flex: 1; }
+
+        .hidden { display: none; }
+
+        .photo-box {
+            background-color: #FFFDE7; padding: 15px; border-radius: 15px;
+            border: 2px dashed var(--hb-yellow); margin: 20px 0;
+        }
+
+        .btn-submit {
+            width: 100%; background: var(--hb-red); color: white;
+            padding: 18px; border: none; border-radius: 12px;
+            font-size: 1.2rem; font-weight: bold; cursor: pointer;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-content {
+            background: white; padding: 25px; border-radius: 20px; text-align: center;
+            border: 4px solid var(--hb-yellow); max-width: 420px; width: 100%;
+        }
+        .btn-go {
+            background: var(--hb-red); color: white; padding: 12px; border: none;
+            border-radius: 8px; width: 100%; font-weight: bold; margin-top: 15px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="icon-192.png" alt="Wappen Heimburg" onerror="this.style.display='none'">
+        <h2>Mangelmelder Heimburg</h2>
+    </header>
+
+    <form id="maengelForm">
+        <div class="section-title">Wer meldet den Mangel?</div>
+        <div class="form-group">
+            <label for="name">Name, Vorname *</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <label for="email">E-Mail *</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="telefon">Telefon</label>
+                <input type="tel" id="telefon">
+            </div>
+        </div>
+
+        <div class="section-title">Was und Wo?</div>
+        <div class="form-group">
+            <label for="kategorie">Art des Mangels *</label>
+            <select id="kategorie" required>
+                <option value="">Bitte wählen...</option>
+                <option>Grünanlagen</option>
+                <option>Straßenbeleuchtung</option>
+                <option>Straßenschäden / Schlagloch</option>
+                <option>Gehwegschäden</option>
+                <option>Wilder Müll / Deponie</option>
+                <option>Spielplatz / Grünanlagen</option>
+                <option>Schilder / Markierung</option>
+                <option>Vandalismus</option>
+                <option>Sonstiges</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="strasse">Straße und ggf. Hausnummer des Mangels</label>
+            <input type="text" id="strasse">
+        </div>
+
+        <div class="form-group">
+            <label for="ecke">Ecke Straße</label>
+            <input type="text" id="ecke" placeholder="z.B. Hauptstraße / Kreuzweg">
+        </div>
+
+        <div class="form-group">
+            <label for="beschreibung">Beschreibung / Bemerkung</label>
+            <textarea id="beschreibung" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="gemeldet">Bereits an anderer Stelle gemeldet?</label>
+            <select id="gemeldet" onchange="toggleGemeldet()">
+                <option value="Nein">Nein</option>
+                <option value="Ja">Ja</option>
+            </select>
+        </div>
+
+        <div id="gemeldetDetails" class="hidden">
+            <div class="row">
+                <div class="form-group">
+                    <label for="gemeldetWann">Wann? (Datum)</label>
+                    <input type="date" id="gemeldetWann">
+                </div>
+                <div class="form-group">
+                    <label for="gemeldetWem">Wem gemeldet?</label>
+                    <input type="text" id="gemeldetWem" placeholder="z.B. Bauhof, Polizei">
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-box">
+            <label style="color: var(--hb-red); font-weight: bold; text-shadow: none;">📷 Fotos (optional, max. 2)</label>
+            <p style="font-size: 0.75rem; margin-bottom: 10px;">Sie können 0 bis 2 Fotos hinzufügen. Bilder werden automatisch in Ihrer Galerie gespeichert.</p>
+            <input type="file" class="foto-input" accept="image/*" capture="environment" style="margin-bottom:5px">
+            <input type="file" class="foto-input" accept="image/*" capture="environment">
+        </div>
+
+        <button type="submit" id="btnSubmit" class="btn-submit">Meldung absenden</button>
+    </form>
+</div>
+
+<div id="infoModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="modalTitle" style="color: var(--hb-red);">Wird gesendet...</h3>
+        <p id="modalText">Ihre Meldung wird gerade an Heimburg übermittelt.</p>
+        <button id="modalClose" class="btn-go" style="display:none;">Schließen</button>
+    </div>
+</div>
+
+<script>
+    const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/vrlsay2yaq6r44teil8q15lokoqi4s1s";
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+
+    function toggleGemeldet() {
+        const val = document.getElementById('gemeldet').value;
+        document.getElementById('gemeldetDetails').className = (val === 'Ja') ? '' : 'hidden';
+    }
+
+    const form = document.getElementById('maengelForm');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+
+    modalClose.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!MAKE_WEBHOOK_URL || MAKE_WEBHOOK_URL.includes("HIER_DEINE_MAKE_WEBHOOK_URL_EINTRAGEN")) {
+            modalTitle.textContent = "Webhook fehlt";
+            modalText.textContent = "Bitte trage zuerst deine Make-Webhook-URL in der index.html ein.";
+            modalClose.style.display = "block";
+            modal.style.display = "flex";
+            return;
+        }
+
+        const str = document.getElementById('strasse').value.trim();
+        const eck = document.getElementById('ecke').value.trim();
+        const ortKombiniert = `${str}${str && eck ? ' / ' : ''}${eck ? 'Ecke: ' + eck : ''}` || 'Nicht angegeben';
+
+        const formData = new FormData();
+        formData.append("name", document.getElementById('name').value.trim());
+        formData.append("email", document.getElementById('email').value.trim());
+        formData.append("telefon", document.getElementById('telefon').value.trim() || "Nicht angegeben");
+        formData.append("kategorie", document.getElementById('kategorie').value);
+        formData.append("strasse", str);
+        formData.append("ecke", eck);
+        formData.append("ort_kombiniert", ortKombiniert);
+        formData.append("plz_ort", "38889 Heimburg");
+        formData.append("beschreibung", document.getElementById('beschreibung').value.trim() || "Keine zusätzliche Beschreibung angegeben.");
+        formData.append("gemeldet", document.getElementById('gemeldet').value);
+        formData.append("gemeldetWann", document.getElementById('gemeldetWann').value || "");
+        formData.append("gemeldetWem", document.getElementById('gemeldetWem').value.trim() || "");
+
+        // Nur tatsächlich ausgewählte Dateien (0 bis 2) anhängen
+        const fileInputs = document.querySelectorAll('.foto-input');
+        let fotoCount = 0;
+        fileInputs.forEach((input) => {
+            if (input.files && input.files.length > 0) {
+                fotoCount++;
+                formData.append(`foto_${fotoCount}`, input.files[0], input.files[0].name);
+            }
+        });
+        formData.append("foto_anzahl", String(fotoCount));
+
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Wird gesendet...";
+        modalTitle.textContent = "Wird gesendet...";
+        modalText.textContent = "Bitte einen Moment warten, die Daten werden übertragen.";
+        modalClose.style.display = "none";
+        modal.style.display = "flex";
+
+        try {
+            const response = await fetch(MAKE_WEBHOOK_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP-Status ${response.status}`);
+            }
+
+            modalTitle.textContent = "Meldung gesendet!";
+            modalText.textContent = "Vielen Dank! Ihre Mängelmeldung wurde erfolgreich übermittelt.";
+            modalClose.style.display = "block";
+            form.reset();
+            toggleGemeldet();
+        } catch (err) {
+            modalTitle.textContent = "Übertragung fehlgeschlagen";
+            modalText.textContent = "Beim Senden an Make ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.";
+            modalClose.style.display = "block";
+        } finally {
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = "Meldung absenden";
+        }
+    });
+</script>
+</body>
+</html>
+```[cite: 1, 4]
