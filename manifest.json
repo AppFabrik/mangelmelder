@@ -1,7 +1,7 @@
 {
-  "name": "Mangelmelder Heimburg",
-  "short_name": "Mangelmelder",
-  "description": "PWA zum Melden von M�ngeln in Heimburg",
+  "name": "Mängelmelder Heimburg",
+  "short_name": "Mängelmelder",
+  "description": "App zum Melden von Mängeln in Heimburg",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#F0F2F5",
