@@ -1,8 +1,8 @@
 {
-  "name": "Mängelmelder Heimburg",
-  "short_name": "Mängelmelder",
-  "description": "App zum Melden von Mängeln in Heimburg",
-  "start_url": "maengelmelder.html",
+  "name": "Bürgerportal Heimburg",
+  "short_name": "Bürgerportal",
+  "description": "Digitales Eingangsportal für Anliegen und Mängelmeldungen in Heimburg",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#F0F2F5",
   "theme_color": "#E31D2A",
