@@ -1,18 +1,19 @@
 {
-  "name": "Bürgerportal Heimburg",
-  "short_name": "Bürgerportal",
+  "name": "Heimburg – Bürgerportal",
+  "short_name": "Heimburg",
   "description": "Digitales Eingangsportal für Anliegen und Mängelmeldungen in Heimburg",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F0F2F5",
-  "theme_color": "#E31D2A",
+  "background_color": "#f5f2e9",
+  "theme_color": "#183c32",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
