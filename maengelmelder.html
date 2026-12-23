@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mängelmelder Heimburg</title>
+    <title>Heimburg – Mängelmelder</title>
+    <meta name="application-name" content="Heimburg – Bürgerportal">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#E31D2A">
+    <meta name="theme-color" content="#183c32">
     <link rel="apple-touch-icon" href="icon-192.png">
     <style>
         :root {
@@ -343,13 +344,43 @@
                 font-size: 1.08rem;
             }
         }
-    </style>
+    
+/* Einheitliches Heimburg-Bürgerportal-Design */
+:root{--hb-red:#183c32;--hb-yellow:#d98a50;--hb-bg:#f5f2e9;--text:#202a25;--hb-paper:#fffdf8;--hb-line:#e4e6dc}
+*{box-sizing:border-box}
+body{font-family:"DM Sans",Arial,sans-serif!important;background:var(--hb-bg)!important;color:var(--text)!important;padding:18px 12px!important}
+.container{max-width:680px!important;background:transparent!important;min-height:0!important;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(24,60,50,.08)!important}
+header,.mm-header{background:var(--hb-red)!important;border-bottom:5px solid var(--hb-yellow)!important;border-radius:0 0 18px 18px!important}
+header img{width:72px!important;height:72px;object-fit:contain;background:var(--hb-paper)!important;padding:6px!important;border-radius:18px!important}
+header h2{font:800 clamp(1.5rem,5vw,2rem) Manrope,"DM Sans",sans-serif!important;margin:8px 0 12px}
+.btn-entries{background:var(--hb-paper)!important;color:var(--hb-red)!important;border:1px solid #ffffff55!important;box-shadow:none!important;border-radius:12px!important}
+form{padding:20px!important;background:var(--hb-paper)!important}
+.section-title{color:var(--hb-red)!important;border-bottom:1px solid var(--hb-line)!important;text-shadow:none!important;font:800 1.08rem Manrope,sans-serif!important;margin-top:24px!important}
+label{color:var(--text)!important;text-shadow:none!important}
+input,textarea,select,.mm-select,.mm-search{background:#fff!important;border:1px solid #d9dfd7!important;border-radius:11px!important;color:var(--text)!important;font:inherit!important;min-height:46px}
+input:focus,textarea:focus,select:focus,.mm-select:focus,.mm-search:focus{border-color:var(--hb-red)!important;outline:3px solid #183c3220!important;background:#fff!important}
+.photo-box{background:#f4f5ef!important;border:1px dashed #9aaea1!important;border-radius:14px!important}
+.photo-box label{color:var(--hb-red)!important}
+.btn-submit,.btn-go{background:var(--hb-red)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 5px 14px #183c3220;font-weight:750!important}
+.btn-submit{padding:16px!important;font-size:1.05rem!important}
+.modal-content,.entries-modal-box{background:var(--hb-paper)!important;border:1px solid var(--hb-line)!important;border-radius:18px!important}
+.modal-content h3{color:var(--hb-red)!important}
+.mm-close-top{background:#fff!important;color:var(--hb-red)!important;border:1px solid #ffffff66!important}
+.mm-controls{background:var(--hb-paper)!important}
+.mm-card{background:#fff!important;border:1px solid var(--hb-line)!important;border-top:4px solid var(--hb-red)!important;border-radius:14px!important;box-shadow:0 5px 16px #183c3210!important}
+.mm-cat{background:#edf1e9!important;color:var(--hb-red)!important;border:1px solid #dbe5dc!important}
+.mm-place,.mm-desc{color:var(--text)!important}
+.mm-status{background:#f1f3ed!important;color:var(--hb-red)!important;border:1px solid var(--hb-line)!important}
+.mm-empty,.mm-loading{background:#f4f5ef!important;border:1px dashed #b9c7bb!important;color:var(--text)!important}
+.mm-footer-bar{background:var(--hb-paper)!important;border-top:1px solid var(--hb-line)!important}
+@media(max-width:540px){body{padding:8px!important}.container{border-radius:16px!important}form{padding:16px!important}.row{gap:8px!important}}
+</style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <img src="icon-192.png" alt="Wappen Heimburg" onerror="this.style.display='none'">
+        <img src="icon.svg" alt="Heimburg – Bürgerportal">
         <h2>Mängelmelder Heimburg</h2>
         <button type="button" id="btnOpenEntries" class="btn-entries">📋 Bisherige Einträge</button>
     </header>
@@ -419,7 +450,7 @@
                 </div>
                 <div class="form-group">
                     <label for="gemeldetWem">Wem gemeldet?</label>
-                    <input type="text" id="gemeldetWem" placeholder="z.B. Ortschaftsrat, Stadt Blankenburg">
+                    <input type="text" id="gemeldetWem" placeholder="z.B. Ortsrat oder Bürgerbüro">
                 </div>
             </div>
         </div>
