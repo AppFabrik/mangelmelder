@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heimburg-buergerportal-cache-v4';
+const CACHE_NAME = 'heimburg-buergerportal-cache-v5';
 
 // Alle Dateien, die für den Offline-Betrieb geladen werden müssen
 const ASSETS_TO_CACHE = [
@@ -8,7 +8,7 @@ const ASSETS_TO_CACHE = [
   './buergerportal/anliegen.html',
   './manifest.json',
   './icon-192.png',
-  './Background.png'
+  './icon.svg'
 ];
 
 // Service Worker installieren und Dateien in den Cache laden
