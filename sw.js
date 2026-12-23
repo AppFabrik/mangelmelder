@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heimburg-buergerportal-cache-v5';
+const CACHE_NAME = 'heimburg-buergerportal-cache-v6';
 
 // Alle Dateien, die für den Offline-Betrieb geladen werden müssen
 const ASSETS_TO_CACHE = [
