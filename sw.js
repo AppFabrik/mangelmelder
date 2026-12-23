@@ -1,9 +1,11 @@
-const CACHE_NAME = 'mangelmelder-cache-v2';
+const CACHE_NAME = 'mangelmelder-cache-v3';
 
 // Alle Dateien, die für den Offline-Betrieb geladen werden müssen
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './maengelmelder.html',
+  './anliegen.html',
   './manifest.json',
   './icon-192.png',
   './Background.png'
