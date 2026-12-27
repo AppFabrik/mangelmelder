@@ -552,6 +552,23 @@
                 throw new Error(`HTTP-Status ${response.status}`);
             }
 
+            // Sichere, personenbezugsfreie Kopie für die interne Redaktion.
+            // Die Veröffentlichung bleibt immer eine manuelle Entscheidung im Redaktionsportal.
+            try {
+                const portalResponse = await fetch("https://tmuabemtagsmskznuchp.supabase.co/functions/v1/redaktionsdienst/intake", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        category: document.getElementById('kategorie').value,
+                        location: ortKombiniert,
+                        description: document.getElementById('beschreibung').value.trim() || "Keine zusätzliche Beschreibung angegeben."
+                    })
+                });
+                if (!portalResponse.ok) console.error("Redaktionsportal konnte nicht direkt benachrichtigt werden:", await portalResponse.text());
+            } catch (portalError) {
+                console.error("Push-Übermittlung an das Redaktionsportal fehlgeschlagen:", portalError);
+            }
+
             modalTitle.textContent = "Meldung gesendet!";
             modalText.textContent = "Vielen Dank! Ihre Mängelmeldung wurde erfolgreich übermittelt.";
             modalClose.style.display = "block";
