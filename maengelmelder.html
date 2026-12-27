@@ -541,7 +541,8 @@ input:focus,textarea:focus,select:focus,.mm-select:focus,.mm-search:focus{border
         const eck = document.getElementById('ecke').value.trim();
         const ortKombiniert = `${str}${str && eck ? ' / ' : ''}${eck ? 'Ecke: ' + eck : ''}` || 'Nicht angegeben';
 
-        const formData = new FormData();\n        formData.append("formular_typ", "maengelmelder");
+        const formData = new FormData();
+        formData.append("formular_typ", "maengelmelder");
         formData.append("name", document.getElementById('name').value.trim());
         formData.append("email", document.getElementById('email').value.trim());
         formData.append("telefon", document.getElementById('telefon').value.trim() || "Nicht angegeben");
