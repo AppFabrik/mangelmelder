@@ -58,8 +58,8 @@ button:hover{background:var(--forest2)!important}
 <a class="back" href="./index.html">← Zurück zum Bürgerportal</a>
 <header><h1>Ihr Anliegen an Heimburg</h1><p>Nachricht an das Bürgerbüro im Alten Amtshaus</p></header>
 <section class="panel">
-<div class="notice"><strong>Prototyp – noch keine echte Übermittlung</strong><br>Dieses Formular dient derzeit nur zur Ansicht und zum Testen. Ihre Eingaben werden nicht versendet und nicht gespeichert.</div>
-<form id="anliegenForm">
+<div class="notice"><strong>Direkter Kontakt zum Bürgerbüro</strong><br>Ihr Anliegen wird vertraulich an das Ortsbüro und die Bürgermeisterin weitergeleitet. Sie erhalten eine Eingangsbestätigung per E-Mail.</div>
+<form id="anliegenForm">\n<input type="hidden" name="formular_typ" value="anliegen">
 <div class="grid">
 <div class="field"><label for="vorname">Vorname *</label><input id="vorname" name="vorname" autocomplete="given-name" required></div>
 <div class="field"><label for="nachname">Nachname *</label><input id="nachname" name="nachname" autocomplete="family-name" required></div>
@@ -73,13 +73,37 @@ button:hover{background:var(--forest2)!important}
 <div class="field"><label for="nachricht">Ihre Nachricht *</label><textarea id="nachricht" name="nachricht" required></textarea></div>
 <div class="field"><label for="datei">Anhang (optional)</label><input id="datei" name="datei" type="file"><small>Im späteren Echtbetrieb wird die zulässige Dateigröße und Dateiauswahl festgelegt.</small></div>
 <label class="consent"><input type="checkbox" required><span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meines Anliegens verwendet werden. *</span></label>
-<button type="submit">Formular testen</button>
-<div id="demoResult" role="status">Vielen Dank! Dies ist nur eine Testansicht. Es wurde nichts versendet oder gespeichert.</div>
+<button type="submit" id="submitAnliegen">Anliegen absenden</button>
+<div id="demoResult" role="status"></div>
 </form>
 </section>
 </main>
 <script>
-document.getElementById("anliegenForm").addEventListener("submit",function(event){event.preventDefault();document.getElementById("demoResult").style.display="block";});
+const ANLIEGEN_WEBHOOK_URL = "https://hook.eu1.make.com/vrlsay2yaq6r44teil8q15lokoqi4s1s";
+const anliegenForm = document.getElementById("anliegenForm");
+const anliegenButton = document.getElementById("submitAnliegen");
+const anliegenResult = document.getElementById("demoResult");
+anliegenForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  if (!anliegenForm.reportValidity()) return;
+  const data = new FormData(anliegenForm);
+  data.set("formular_typ", "anliegen");
+  anliegenButton.disabled = true;
+  anliegenButton.textContent = "Wird gesendet...";
+  anliegenResult.style.display = "block";
+  anliegenResult.textContent = "Ihre Nachricht wird übermittelt. Bitte warten Sie einen Moment.";
+  try {
+    const response = await fetch(ANLIEGEN_WEBHOOK_URL, { method: "POST", body: data });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    anliegenResult.textContent = "Vielen Dank! Ihr Anliegen wurde übermittelt. Sie erhalten eine Eingangsbestätigung per E-Mail.";
+    anliegenForm.reset();
+  } catch (error) {
+    anliegenResult.textContent = "Die Übermittlung ist leider fehlgeschlagen. Bitte versuchen Sie es erneut oder wenden Sie sich direkt an das Bürgerbüro.";
+  } finally {
+    anliegenButton.disabled = false;
+    anliegenButton.textContent = "Anliegen absenden";
+  }
+});
 </script>
 </body>
 </html>
