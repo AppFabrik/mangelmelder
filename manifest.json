@@ -1,6 +1,6 @@
 {
   "name": "Heimburg – Bürgerportal",
-  "short_name": "Heimburg",
+  "short_name": "Bürgerportal",
   "description": "Digitales Eingangsportal für Anliegen und Mängelmeldungen in Heimburg",
   "start_url": "./",
   "scope": "./",
