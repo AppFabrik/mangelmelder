@@ -557,7 +557,7 @@
             try {
                 const portalResponse = await fetch("https://tmuabemtagsmskznuchp.supabase.co/functions/v1/redaktionsdienst/intake", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "apikey": "sb_publishable_SdGD7HRwPY9XHqTjL7ylfw_crMZb_iT" },
                     body: JSON.stringify({
                         category: document.getElementById('kategorie').value,
                         location: ortKombiniert,
