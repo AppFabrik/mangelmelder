@@ -1,53 +1,33 @@
-const CACHE_NAME = 'mangelmelder-cache-v2';
-
-// Alle Dateien, die für den Offline-Betrieb geladen werden müssen
+const CACHE_NAME = 'heimburg-buergerportal-cache-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './maengelmelder.html',
+  './buergerportal/index.html',
+  './buergerportal/anliegen.html',
   './manifest.json',
-  './icon-192.png',
-  './Background.png'
+  './icon.svg'
 ];
 
-// Service Worker installieren und Dateien in den Cache laden
-self.addEventListener('install', (event) => {
+self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(ASSETS_TO_CACHE);
-      })
+      .then(cache => cache.addAll(ASSETS_TO_CACHE))
       .then(() => self.skipWaiting())
   );
 });
 
-// Alten Cache löschen, wenn eine neue Version aktiviert wird
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            console.log('Alten Cache gelöscht:', cache);
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then(names => Promise.all(names.filter(name => name !== CACHE_NAME).map(name => caches.delete(name))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Anfragen abfangen und wenn möglich aus dem Cache beantworten (Offline-Modus)
-self.addEventListener('fetch', (event) => {
-  // Nur GET-Anfragen cachen (wichtig, da Formular-Submits sonst Fehler erzeugen)
+self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
-    caches.match(event.request)
-      .then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(event.request);
-      })
+    caches.match(event.request).then(cached => cached || fetch(event.request))
   );
 });
